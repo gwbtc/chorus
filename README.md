@@ -34,7 +34,7 @@ zig build -Ddesk=/path/to/pier/chorus
 |install our %chorus
 ```
 
-Then load the chorus tools into `%mcp-server`: have your agent call `mcp/import-mcp-tools`, `mcp/import-mcp-resources` and `mcp/import-mcp-templates` with `desk` set to `chorus`. Call them again whenever a build changes a tool or a type a tool pokes; `%mcp-server` keeps the tools compiled.
+On first start, chorus loads its tools, resources and templates into `%mcp-server`. If `%mcp-server` isn't running yet, Gall holds the pokes and delivers them when it starts. To load them again, have your agent call `mcp/import-mcp-tools`, `mcp/import-mcp-resources` and `mcp/import-mcp-templates` with `desk` set to `chorus`. Do this whenever a build changes a tool or a type a tool pokes; `%mcp-server` keeps the tools compiled.
 
 A change to the agent's state needs `|nuke %chorus, =hard &` before the commit. The nuke also empties the content store.
 
