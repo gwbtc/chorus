@@ -41,7 +41,7 @@
 ++  on-fail   on-fail:def
 ++  on-agent  on-agent:def
 ++  on-save   !>(state)
-++  on-init   [tick:hc this]
+++  on-init   [(weld tick:hc import-mcp:hc) this]
 ::
 ++  on-load
   |=  old=vase
@@ -806,6 +806,19 @@
     %+  turn
       (murn topics:cho |=(=topic:chorus (held our.bowl topic)))
     put-shelf
+  ::
+  ::  load our mcp tools, resources and templates into %mcp-server,
+  ::  which scries them back from our /x/mcp. if %mcp-server isn't
+  ::  running yet, gall holds these pokes until it starts
+  ++  import-mcp
+    ^-  (list card)
+    %+  turn
+      `(list mark)`~[%import-tools %import-resources %import-templates]
+    |=  =mark
+    :*  %pass  /import-mcp/[mark]
+        %agent  [our.bowl %mcp-server]
+        %poke  mark  !>(`@t`dap.bowl)
+    ==
   ::
   ::  run +relist in the next event, once gall has finished
   ::  installing us (see +on-load)
